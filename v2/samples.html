@@ -100,6 +100,16 @@ footer a{color:#d7e3ee}
         <li><b>Tilt from drawing:</b> rise/run as drawn gives ≈25.1°, not 45°.</li>
       </ul>
 
+      <h3>2b · Method notes — how each figure was recomputed</h3>
+      <ul>
+        <li><b>Capacity:</b> nameplate wattage × panel count, recomputed separately for every wattage that appears anywhere in the file (header, annexes, datasheet). Any two different results are a finding, not a rounding issue.</li>
+        <li><b>Battery energy:</b> nominal voltage × amp-hours from the label data (51.2V × 200Ah = 10.24 kWh), compared with the energy figure printed in the commercial documents. If a supplier uses a usable-capacity basis, the basis must be stated — the arithmetic must close either way.</li>
+        <li><b>Layout area:</b> (panel length + row pitch derived from tilt geometry) × panel width × count, from the drawing's own dimensions — never from the quote's summary line.</li>
+        <li><b>Slope length:</b> for a 2-panel portrait slope, 2 × panel length (2 × 2,278 = 4,556 mm) compared directly with the drawn beam length.</li>
+        <li><b>Tilt:</b> arctan(rise ÷ run) measured off the drawing, compared with every tilt figure stated in text documents.</li>
+        <li><b>String voltage (checked on every design):</b> cold-corrected open-circuit voltage Voc,corr = Voc × [1 + β × (Tmin − 25°C)], multiplied by the panels per string and compared with the inverter/MPPT maximum. <i>Worked example with illustrative datasheet values:</i> a 550W-class panel with Voc 49.9V and β −0.27%/°C, 20 in series, at a site minimum of −5°C: Voc,corr = 49.9 × (1 + 0.0027 × 30) = 53.9V; string = 20 × 53.9 = 1,078V — inside a 1,500V limit, but over a 1,100V-class MPPT limit once margin is considered. This is why the check uses your site's coldest temperature, not the catalogue's 25°C.</li>
+      </ul>
+
       <h3>3 · Missing items to request from the supplier</h3>
       <ul>
         <li>Confirmed panel model and datasheet (one wattage, in writing)</li>
